@@ -110,7 +110,8 @@
 </head>
 <body>
   <main class="page">
-    <h1>Moje mieszknaie</h1>
+    <p class="eyebrow">Małe kroki, wielki cel</p>
+    <h1>Moje mieszkanie </h1>
     <p class="intro">Każda wpłata przybliża Cię do celu. Dodaj spłatę i obserwuj, jak Twój domek nabiera kolorów.</p>
 
     <div class="layout">
@@ -203,6 +204,7 @@
             </svg>
           </div>
         </div>
+        <p class="house-caption" id="house-caption"></p>
         <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
       </section>
     </div>
@@ -353,11 +355,14 @@
         progressBar.setAttribute("aria-valuenow", String(Number(percent.toFixed(2))));
         houseFill.style.clipPath = `inset(${100 - percent}% 0 0 0)`;
         roofFill.style.clipPath = `inset(${100 - percent}% 0 0 0)`;
-        document.getElementById("house-caption").textContent = percent >= 100
-          ? "Udało się — cel osiągnięty!"
-          : percent >= 50
-            ? "Twój domek jest już w połowie drogi!"
-            : "Każda wpłata buduje coś pięknego.";
+        const caption = document.getElementById("house-caption");
+        if (caption) {
+          caption.textContent = percent >= 100
+            ? "Udało się — cel osiągnięty!"
+            : percent >= 50
+              ? "Twój domek jest już w połowie drogi!"
+              : "Każda wpłata buduje coś pięknego.";
+        }
 
         paymentsList.replaceChildren();
         [...payments].slice(-8).reverse().forEach((payment) => {
